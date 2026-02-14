@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadline Panic Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="gradient-orb gradient-orb-1"></div>
+  <div class="gradient-orb gradient-orb-2"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1 class="title">
+        <span class="title-icon">⏰</span>
+        Deadline Panic Simulator
+      </h1>
+      <p class="subtitle">Let future you do the talking</p>
+    </header>
+
+    <section class="input-section">
+      <div class="input-group">
+        <label for="project">Project name</label>
+        <input type="text" id="project" placeholder="e.g. Side project that will change everything" autocomplete="off">
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="deadline">Deadline</label>
+          <input type="date" id="deadline">
+        </div>
+        <div class="input-group">
+          <label for="progress">Current progress</label>
+          <div class="progress-input">
+            <input type="range" id="progress" min="0" max="100" value="15">
+            <span class="progress-value" id="progressValue">15%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-toggles">
+        <span class="mode-label">Vibe</span>
+        <div class="toggle-group">
+          <button type="button" class="mode-btn active" data-mode="balanced">Balanced</button>
+          <button type="button" class="mode-btn" data-mode="savage">Savage</button>
+          <button type="button" class="mode-btn" data-mode="supportive">Supportive</button>
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn" id="simulateBtn">
+        <span class="btn-text">Simulate My Regret</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </section>
+
+    <section class="countdown-section hidden" id="countdownSection">
+      <div class="countdown-display" id="countdownDisplay">3</div>
+      <p class="countdown-label">Future you is typing...</p>
+    </section>
+
+    <section class="output-section hidden" id="outputSection">
+      <div class="message-bubble" id="messageBubble">
+        <div class="bubble-header">
+          <span class="bubble-avatar">👤</span>
+          <span class="bubble-sender">Future You</span>
+          <span class="bubble-time" id="bubbleTime"></span>
+        </div>
+        <div class="bubble-content" id="bubbleContent"></div>
+        <div class="bubble-footer">
+          <button type="button" class="share-btn" id="shareBtn" title="Share as image">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+              <polyline points="16 6 12 2 8 6"/>
+              <line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

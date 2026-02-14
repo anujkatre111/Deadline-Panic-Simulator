@@ -1,0 +1,9 @@
+{
+  "name": "deadline-panic-simulator",
+  "version": "1.0.0",
+  "description": "Messages from Future You — the day after you missed your deadline",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . -p 3000"
+  }
+}
